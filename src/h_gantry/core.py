@@ -297,7 +297,8 @@ class HGantry(Component):
             arduino_serial: LockingSerial,
             timing_pulley_dia_mm: float,
             state_path: str,
-            cursive_alphabet_data_path: str
+            cursive_alphabet_data_path: str,
+            mjpg_streamer_home: str
     ):
         """
         Initialize the gantry.
@@ -313,6 +314,7 @@ class HGantry(Component):
         :param timing_pulley_dia_mm: Diameter of the timing pulley.
         :param state_path: Path to file to read/write state information.
         :param cursive_alphabet_data_path: Path to cursive alphabet data.
+        :param mjpg_streamer_home: Home to MJPG streamer.
         """
 
         self.joystick_z_pin = joystick_z_pin
@@ -421,12 +423,12 @@ class HGantry(Component):
         self.joystick_move_threshold = 0.05
         self.joystick_move_sec = 0.05
         self.joystick_min_speed_mm_per_sec = 20.0
-        self.joystick_max_speed_mm_per_sec = 200.0
+        self.joystick_max_speed_mm_per_sec = 175.0
         self.joystick_move_until_timestamp = None
         self.joystick_move_overrun_sec = 0.1
 
         # camera
-        os.environ[MjpgStreamer.MJPG_STREAMER_HOME_ENV] = '/home/matthewgerber/Repos/mjpg-streamer/mjpg-streamer-experimental'
+        os.environ[MjpgStreamer.MJPG_STREAMER_HOME_ENV] = mjpg_streamer_home
         self.camera = MjpgStreamer(
             device='/dev/video0',
             width=640,
