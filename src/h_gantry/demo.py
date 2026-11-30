@@ -97,6 +97,12 @@ def main():
 
     gantry.start()
 
+    # investigating position loss at slow speeds
+    gantry.center(100.0, True)
+    gantry.move_to_offset(20.0, 0.0, 5.0, True)
+    gantry.move_to_offset(0.0, 20.0, 5.0, True)
+    gantry.center(5.0, True)
+
     # investigating drift due to uncoordinated acceleration
     # gantry.move_to_point(0.0, gantry.y, 150.0, False, False)
     # gantry.move_to_offset(150.0, 0.0, 200.0, True)

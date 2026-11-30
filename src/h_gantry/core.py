@@ -430,7 +430,7 @@ class HGantry(Component):
         # camera
         os.environ[MjpgStreamer.MJPG_STREAMER_HOME_ENV] = mjpg_streamer_home
         self.camera = MjpgStreamer(
-            device='/dev/video0',
+            device='/dev/v4l/by-id/usb-HX_210107_NexiGo_N620E_FHD_Webcam_Audio_01.00.00-video-index0',
             width=640,
             height=480,
             fps=30,
