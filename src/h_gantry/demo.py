@@ -33,7 +33,7 @@ def main():
         throughput_step_size=0.05,
         manual_buffer=False
     )
-    # locking_serial.synchronize_remote_epoch_time(4)
+    locking_serial.synchronize_remote_epoch_time(4)
     locking_serial.manual_buffer = True
 
     stepper_full_steps_per_revolution = 200
@@ -80,7 +80,8 @@ def main():
         arduino_serial=locking_serial,
         timing_pulley_dia_mm=12.97,
         state_path=os.path.expanduser('~/Desktop/h-gantry-state.pickle'),
-        cursive_alphabet_data_path=join(dirname(str(__file__)), 'cursive_alphabet_data.json')
+        cursive_alphabet_data_path=join(dirname(str(__file__)), 'cursive_alphabet_data.json'),
+        mjpg_streamer_home='/home/matthewgerber/Repos/mjpg-streamer/mjpg-streamer-experimental'
     )
     gantry.event(lambda s: logger.debug(f'Gantry position:  {s}'))
 
@@ -95,6 +96,14 @@ def main():
     # return
 
     gantry.start()
+
+    # investigating position loss at slow speeds
+    gantry.center(100.0, True)
+    for _ in range(20):
+        gantry.move_to_offset(20.0, 0.0, 50.0, False)
+        gantry.move_to_offset(0.0, 20.0, 50.0, False)
+        gantry.center(50.0, False)
+    gantry.center(100.0, True)
 
     # investigating drift due to uncoordinated acceleration
     # gantry.move_to_point(0.0, gantry.y, 150.0, False, False)
