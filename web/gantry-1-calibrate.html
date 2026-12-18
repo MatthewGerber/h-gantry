@@ -9,7 +9,7 @@ function on_press_calibrate () {
     type: "GET"
   });
 }
-gantry_1_calibrate.on("mousedown touchstart", function () {
+gantry_1_calibrate.on("pointerdown", function () {
   on_press_calibrate();
 });
 </script>
