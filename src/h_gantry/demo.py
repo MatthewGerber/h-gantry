@@ -33,7 +33,7 @@ def main():
         throughput_step_size=0.05,
         manual_buffer=False
     )
-    # locking_serial.synchronize_remote_epoch_time(4)
+    locking_serial.synchronize_remote_epoch_time(4)
     locking_serial.manual_buffer = True
 
     stepper_full_steps_per_revolution = 200
@@ -99,9 +99,11 @@ def main():
 
     # investigating position loss at slow speeds
     gantry.center(100.0, True)
-    gantry.move_to_offset(20.0, 0.0, 5.0, True)
-    gantry.move_to_offset(0.0, 20.0, 5.0, True)
-    gantry.center(5.0, True)
+    for _ in range(20):
+        gantry.move_to_offset(20.0, 0.0, 50.0, False)
+        gantry.move_to_offset(0.0, 20.0, 50.0, False)
+        gantry.center(50.0, False)
+    gantry.center(100.0, True)
 
     # investigating drift due to uncoordinated acceleration
     # gantry.move_to_point(0.0, gantry.y, 150.0, False, False)

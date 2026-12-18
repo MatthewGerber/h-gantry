@@ -84,7 +84,8 @@ gantry = HGantry(
     timing_pulley_dia_mm=12.97,
     state_path=os.path.expanduser('~/Desktop/h-gantry-state.pickle'),
     cursive_alphabet_data_path=join(dirname(str(__file__)), 'cursive_alphabet_data.json'),
-    mjpg_streamer_home='/home/matthewgerber/Repos/mjpg-streamer/mjpg-streamer-experimental'
+    mjpg_streamer_home='/home/matthewgerber/Repos/mjpg-streamer/mjpg-streamer-experimental',
+    mjpg_streamer_port=8082
 )
 gantry.id = 'gantry-1'
 app.add_component(gantry)

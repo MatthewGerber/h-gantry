@@ -298,7 +298,8 @@ class HGantry(Component):
             timing_pulley_dia_mm: float,
             state_path: str,
             cursive_alphabet_data_path: str,
-            mjpg_streamer_home: str
+            mjpg_streamer_home: str,
+            mjpg_streamer_port: int
     ):
         """
         Initialize the gantry.
@@ -315,6 +316,7 @@ class HGantry(Component):
         :param state_path: Path to file to read/write state information.
         :param cursive_alphabet_data_path: Path to cursive alphabet data.
         :param mjpg_streamer_home: Home to MJPG streamer.
+        :param mjpg_streamer_port: Port for MJPG streamer application.
         """
 
         self.joystick_z_pin = joystick_z_pin
@@ -328,6 +330,8 @@ class HGantry(Component):
         self.timing_pulley_dia_mm = timing_pulley_dia_mm
         self.state_path = state_path
         self.cursive_alphabet_data_path = cursive_alphabet_data_path
+        self.mjpg_streamer_home = mjpg_streamer_home
+        self.mjpg_streamer_port = mjpg_streamer_port
 
         left_driver = self.left_stepper.driver
         assert isinstance(left_driver, StepperMotorDriverArduinoA4988)
@@ -420,7 +424,7 @@ class HGantry(Component):
         self.joystick.only_report_state_changes = False
         self.joystick.event(lambda s: self.joystick_move(s))
         self.joystick_update_interval_seconds = 0.01
-        self.joystick_move_threshold = 0.05
+        self.joystick_move_threshold = 0.1
         self.joystick_move_sec = 0.05
         self.joystick_min_speed_mm_per_sec = 20.0
         self.joystick_max_speed_mm_per_sec = 175.0
@@ -435,7 +439,7 @@ class HGantry(Component):
             height=480,
             fps=30,
             quality=100,
-            port=8082
+            port=self.mjpg_streamer_port
         )
 
         # plotting
@@ -2252,7 +2256,7 @@ class HGantry(Component):
             (text_ignore_moves_textbox_id, text_ignore_moves_textbox_ui_element),
 
             # inside camera
-            RpyFlask.get_mjpg_streamer(self.id, self.camera.height, None, None, self.camera.port, True),
+            RpyFlask.get_mjpg_streamer(self.id, self.camera.height, None, None, self.camera.port),
 
             # setup
             RpyFlask.get_button(self.id, self.calibrate, {'mm_per_sec': 100.0}, None, None, None, None, 'Calibrate'),
